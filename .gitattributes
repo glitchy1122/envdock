@@ -1,0 +1,21 @@
+# Normalize all text files to LF in the repository and in working trees.
+* text=auto eol=lf
+
+# Explicitly text files.
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+LICENSE text eol=lf
+
+# Binary files.
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.gz binary
+*.whl binary

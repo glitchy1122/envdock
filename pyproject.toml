@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "envdock"
+version = "0.1.0"
+description = "Zero-dependency CLI to validate .env files against .env.example, scan code for undocumented env vars, and safely sync missing keys."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Glitch" }]
+keywords = [
+    "dotenv",
+    "env",
+    "environment-variables",
+    "cli",
+    "validator",
+    "linter",
+    "sync",
+    "devtools",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/glitchy1122/envdock"
+Repository = "https://github.com/glitchy1122/envdock"
+Issues = "https://github.com/glitchy1122/envdock/issues"
+
+[project.scripts]
+envdock = "envdock.cli:main"
+
+[tool.setuptools]
+packages = ["envdock"]
