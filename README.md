@@ -12,6 +12,8 @@ A zero-dependency `.env` validator and sync CLI.
 used but never documented, and can safely append missing keys to `.env` without
 touching a single existing value.
 
+![envdock demo: check --scan and sync --dry-run](https://raw.githubusercontent.com/glitchy1122/envdock/main/docs/demo.gif)
+
 - **Zero dependencies** — Python 3.11+ standard library only.
 - **Strict parser** — quotes, escapes, inline comments, `export` prefix, BOM,
   CRLF, duplicate detection, and clear parse errors with line numbers.
