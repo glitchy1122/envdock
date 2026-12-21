@@ -316,3 +316,19 @@ messages or files. Real `.env` files and backups are never committed.
 
 **Why:** Keeps the public contributor list and history clean and prevents
 accidental secret leaks.
+
+---
+
+### D25 — PyPI publishing via Trusted Publishing (OIDC)
+
+**Decision:** `.github/workflows/publish.yml` builds sdist/wheel, smoke tests
+the wheel, and publishes to PyPI on every published GitHub release (and manual
+`workflow_dispatch`) using `pypa/gh-action-pypi-publish` with `id-token: write`
+and the `pypi` GitHub environment. No API tokens are stored in the repository or
+secrets.
+
+**Why:** Short-lived OIDC credentials avoid long-lived tokens and manual uploads.
+PyPI requires a one-time pending trusted publisher registration by the owner
+(owner `glitchy1122`, repository `envdock`, workflow `publish.yml`, environment
+`pypi`) before the first automated publish. v0.1.0 was tagged and released
+before this workflow existed, so it was not auto-published.

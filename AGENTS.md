@@ -121,7 +121,13 @@ envdock/
 1. Re-check PyPI name availability (`https://pypi.org/pypi/envdock/json`).
 2. Bump version in `envdock/__init__.py` and `pyproject.toml`.
 3. Run tests locally and let CI pass on all matrix entries.
-4. Build sdist/wheel (`python -m build`), inspect, upload with the owner's PyPI
-   credentials, tag the release, and publish GitHub release notes.
-5. Git history and contributors stay under the repository owner's identity only;
+4. Commit, tag (`git tag vX.Y.Z`), push the tag, and publish a GitHub Release.
+   Publishing the release runs `.github/workflows/publish.yml`, which builds
+   sdist/wheel, smoke tests the wheel, and uploads to PyPI via Trusted
+   Publishing (OIDC). No API tokens are stored.
+5. One-time PyPI setup: add a pending Trusted Publisher on PyPI with owner
+   `glitchy1122`, repository `envdock`, workflow `publish.yml`, environment
+   `pypi`. The GitHub repo also needs a `pypi` environment (created
+   automatically on first run, or add it under Settings -> Environments).
+6. Git history and contributors stay under the repository owner's identity only;
    do not add co-author trailers or tool attributions (see D24).

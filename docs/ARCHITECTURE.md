@@ -225,6 +225,9 @@ constants `CODE_*` in `validator.py`; their report order is `CATEGORY_ORDER`.
   tests the installed console script.
 - `.gitattributes` forces LF in the repo and working trees; `.gitignore`
   excludes `.env*` (except `.env.example`), `*.bak`, caches and build output.
-- Publish checklist: version bump in both places, tests green, build, check
-  PyPI name availability, tag, `twine upload`/trusted publishing, GitHub
-  release. Release credentials are the repository owner's responsibility.
+- Publishing: `.github/workflows/publish.yml` runs on published GitHub releases
+  (and manual `workflow_dispatch`), builds sdist/wheel, smoke tests the wheel,
+  and uploads via PyPI Trusted Publishing (OIDC, `pypi` environment, no API
+  tokens). One-time setup: add a pending trusted publisher on PyPI for owner
+  `glitchy1122`, repository `envdock`, workflow `publish.yml`, environment
+  `pypi`. Release credentials remain the repository owner's responsibility.
